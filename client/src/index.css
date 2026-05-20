@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a12;
+  --bg-gradient-mid: #060815;
+  --surface: #0a0f22;
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --border: rgba(99, 102, 241, 0.2);
+  --text: #ffffff;
+  --text-muted: #9ca3af;
+  --input-bg: #070b18;
+  --scrollbar: #7c3aed;
+}
+
+html.light {
+  --bg: #f1f5f9;
+  --bg-gradient-mid: #e2e8f0;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --input-bg: #f8fafc;
+  --scrollbar: #6366f1;
+}
+
+body {
+  margin: 0;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(
+      ellipse 120% 80% at 50% -20%,
+      rgba(99, 102, 241, 0.18),
+      transparent
+    ),
+    linear-gradient(
+      180deg,
+      var(--bg) 0%,
+      var(--bg-gradient-mid) 50%,
+      var(--bg) 100%
+    );
+  color: var(--text);
+  min-height: 100vh;
+}
+
+html.light body {
+  background-image: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 10px;
+}
+
+.text-primary {
+  color: var(--text);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.panel-surface {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: 0 0 30px rgba(15, 23, 42, 0.35);
+}
+
+html.light .panel-surface {
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+}
+
+.input-field {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text);
+  font-size: 0.875rem;
+  outline: none;
+}
+
+.input-field:focus {
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.45);
+}
+
+html.light .input-field {
+  color-scheme: light;
+}
+
+.detail-row {
+  border: 1px solid var(--border);
+  background: var(--surface-hover);
+}
+
+.app-shell {
+  background: var(--bg-gradient-mid);
+  color: var(--text);
+}
+
+.sidebar-surface {
+  background: #050816;
+  border-color: var(--border);
+}
+
+html.light .sidebar-surface {
+  background: #ffffff;
+}
+
+.topbar-surface {
+  border-color: color-mix(in srgb, var(--text) 8%, transparent);
+  background: color-mix(in srgb, var(--bg) 95%, transparent);
+}
